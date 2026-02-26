@@ -1,0 +1,157 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #c0c0c0;
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
+}
+
+#game {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: #c0c0c0;
+  border: 3px solid;
+  border-color: #fff #808080 #808080 #fff;
+  padding: 10px;
+}
+
+#header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  padding: 6px 8px;
+  margin-bottom: 10px;
+}
+
+.display {
+  background: #300;
+  color: #f00;
+  font-family: 'Courier New', monospace;
+  font-size: 28px;
+  font-weight: bold;
+  padding: 2px 6px;
+  letter-spacing: 2px;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  min-width: 60px;
+  text-align: center;
+}
+
+#new-game {
+  font-size: 24px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  background: #c0c0c0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+#new-game:active {
+  border-color: #808080 #fff #fff #808080;
+}
+
+#board {
+  display: grid;
+  border: 3px solid;
+  border-color: #808080 #fff #fff #808080;
+}
+
+.cell {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  background: #c0c0c0;
+}
+
+.cell.revealed {
+  border: 1px solid #808080;
+  background: #d0d0d0;
+  cursor: default;
+}
+
+.cell.flagged {
+  color: #000;
+  font-size: 16px;
+}
+
+.cell.mine {
+  background: #d0d0d0;
+  border: 1px solid #808080;
+  font-size: 16px;
+}
+
+.cell.exploded {
+  background: #f00;
+  border: 1px solid #808080;
+  font-size: 16px;
+}
+
+.cell.wrong-flag {
+  background: #d0d0d0;
+  border: 1px solid #808080;
+  font-size: 16px;
+  position: relative;
+}
+
+.cell.wrong-flag::after {
+  content: '✕';
+  position: absolute;
+  color: red;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.cell.n1 { color: #0000ff; }
+.cell.n2 { color: #008000; }
+.cell.n3 { color: #ff0000; }
+.cell.n4 { color: #000080; }
+.cell.n5 { color: #800000; }
+.cell.n6 { color: #008080; }
+.cell.n7 { color: #000; }
+.cell.n8 { color: #808080; }
+
+#controls {
+  margin-top: 10px;
+}
+
+#difficulty {
+  font-size: 14px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.game-won .cell:not(.revealed):not(.flagged) {
+  /* auto-flag remaining mines on win */
+}
+
+.game-won #new-game {
+  font-size: 24px;
+}
+
+.game-lost #new-game {
+  font-size: 24px;
+}
