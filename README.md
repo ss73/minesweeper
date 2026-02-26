@@ -2,9 +2,9 @@
 
 A classic Minesweeper game built with vanilla HTML, CSS, and JavaScript. Every generated board is guaranteed to be solvable without guessing.
 
-## How to Play
+**[Play it here](https://ss73.github.io/minesweeper/)**
 
-Open `index.html` in a browser.
+## How to Play
 
 - **Left-click** to reveal a cell
 - **Right-click** to place/remove a flag
